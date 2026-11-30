@@ -366,7 +366,13 @@ def parse_pages(pages: dict[str, str], previous: dict | None = None) -> dict:
     result['profile']['profiles'] = result.pop('_profiles')
     result['profile']['researchInterest'] = ' '.join(i['text'] for i in result['researchIntroItems'])
     result.update(talk_data(parsed['talks'][2]))
-    result['teaching'] = [item(n) for n in parsed['teaching'][2] if n.tag == 'li']
+    result['teaching'] = []
+    for node in parsed['teaching'][2]:
+        if node.tag in ('li', 'p'):
+            row = item(node)
+            if node.tag == 'p':
+                row['kind'] = 'paragraph'
+            result['teaching'].append(row)
     ensure_items(result['teaching'], 'teaching')
     link_blocks = parsed['links'][2]
     collaborator_heading = next((i for i, n in enumerate(link_blocks) if heading_key(text_of(n)) == 'my collaborators'), None)

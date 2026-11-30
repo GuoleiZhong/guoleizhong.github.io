@@ -115,7 +115,19 @@ def talks() -> str:
     return result
 
 def teaching() -> str:
-    return '<ul class="academic-list notes-list">' + ''.join('<li>' + link_text(t['text'], t['links']) + '</li>' for t in DATA['teaching']) + '</ul>'
+    parts, list_items = [], []
+    for item in DATA['teaching']:
+        text = link_text(item['text'], item['links'], plain_emails=True)
+        if item.get('kind') == 'paragraph':
+            if list_items:
+                parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
+                list_items = []
+            parts.append('<p class="about-list">' + text + '</p>')
+        else:
+            list_items.append('<li>' + text + '</li>')
+    if list_items:
+        parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
+    return ''.join(parts)
 
 def links() -> str:
     return '<section><h2 class="section-title">' + esc(DATA.get('collaboratorHeading', 'My collaborators')) + '</h2><ul class="academic-list collaborator-list">' + ''.join('<li>' + link_text(p['text'], p['links']) + '</li>' for p in DATA['collaborators']) + '</ul></section>'
