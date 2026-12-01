@@ -316,6 +316,59 @@ class SyncIntegrationTests(unittest.TestCase):
         self.assertIn(revised, html)
         self.assertNotIn(notice, html)
 
+    def test_notice_moved_from_home_to_teaching_is_kept_in_source_order(self):
+        notice = ('For students attending my lectures: I prefer to discuss mathematics by email. '
+                  'Please learn how to write a proper email before contacting me. '
+                  'You are also welcome to come to my office to ask questions. '
+                  'Unless the matter is urgent, I do not respond to messages on social media.')
+        home_marker = '<li><p role="presentation"><span>Phone:'
+        self.google.pages['home'] = self.pages['home'].replace(
+            home_marker, '</ul><p>' + notice + '</p><ul>' + home_marker, 1)
+        self.mirror()
+        self.assertIn(notice, (self.root / 'index.html').read_text())
+        unchanged = {name: (self.root / name).read_bytes() for name in ('research.html', 'talks.html', 'links.html')}
+        self.google.pages['home'] = self.pages['home']
+        self.assertIn('</li><li>', self.google.pages['teaching'])
+        self.google.pages['teaching'] = self.pages['teaching'].replace(
+            '</li><li>', '</li></ul><p><span style="color: #4a86e8">' + notice + '</span></p><ul><li>', 1)
+        changed = self.mirror()
+        self.assertTrue({'index.html', 'teaching.html', 'source/content.json'} <= set(changed))
+        data = json.loads((self.root / 'source/content.json').read_text())
+        self.assertEqual(len(data['teaching']), 8)
+        self.assertEqual(data['teaching'][1], {'text': notice, 'links': [], 'kind': 'paragraph'})
+        self.assertNotIn(notice, (self.root / 'index.html').read_text())
+        html = (self.root / 'teaching.html').read_text()
+        self.assertEqual(html.count(notice), 1)
+        self.assertIn('</ul><p class="about-list">' + notice + '</p><ul class="academic-list notes-list">', html)
+        self.assertLess(html.index('Fall 2026'), html.index(notice))
+        self.assertLess(html.index(notice), html.index('Fall 2021'))
+        self.assertIn('href="https://math.ecnu.edu.cn/en/facultydetailen.html?uid=lluo">Li Luo</a>', html)
+        self.assertNotIn('style="color:', html)
+        self.assertNotIn('href="mailto:', html)
+        for name, before in unchanged.items():
+            self.assertEqual((self.root / name).read_bytes(), before)
+        self.assertEqual(self.mirror(), [])
+
+    def test_teaching_paragraph_updates_keep_email_addresses_plain(self):
+        first = ('Please write to zhongguolei[AT]<a href="http://u.nus.edu">u.nus.edu</a> '
+                 'or <a href="mailto:glzhong@math.ecnu.edu.cn">glzhong@math.ecnu.edu.cn</a>.')
+        self.google.pages['teaching'] = self.pages['teaching'].replace(
+            '</li><li>', '</li></ul><p>' + first + '</p><ul><li>', 1)
+        self.mirror()
+        html = (self.root / 'teaching.html').read_text()
+        self.assertIn('Please write to zhongguolei[AT]u.nus.edu or glzhong@math.ecnu.edu.cn.', html)
+        self.assertNotIn('href="mailto:', html)
+        self.assertNotIn('href="http://u.nus.edu"', html)
+        self.google.pages['teaching'] = self.google.pages['teaching'].replace('Please write to', 'Please send questions to')
+        changed = self.mirror()
+        html = (self.root / 'teaching.html').read_text()
+        self.assertIn('teaching.html', changed)
+        self.assertIn('Please send questions to zhongguolei[AT]u.nus.edu or glzhong@math.ecnu.edu.cn.', html)
+        self.assertNotIn('Please write to', html)
+        self.assertNotIn('href="mailto:', html)
+        self.assertNotIn('href="http://u.nus.edu"', html)
+        self.assertEqual(self.mirror(), [])
+
     def test_replaced_cv_and_archived_old_cv_keep_separate_files(self):
         data = json.loads((self.root / 'source/content.json').read_text())
         old_cv = data['profile']['cv']
