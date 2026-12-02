@@ -122,7 +122,11 @@ def teaching() -> str:
             if list_items:
                 parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
                 list_items = []
-            parts.append('<p class="about-list">' + text + '</p>')
+            # Short standalone labels introduce course groups, not student notices.
+            if len(item['text']) <= 80 and item['text'].rstrip().endswith(':'):
+                parts.append('<h2 class="section-title content-section">' + text + '</h2>')
+            else:
+                parts.append('<p class="about-list">' + text + '</p>')
         else:
             list_items.append('<li>' + text + '</li>')
     if list_items:
