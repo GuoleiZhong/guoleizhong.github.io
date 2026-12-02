@@ -122,11 +122,13 @@ def teaching() -> str:
             if list_items:
                 parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
                 list_items = []
+            color = item.get('color', '')
+            color_style = f' style="color:{color}"' if re.fullmatch(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?', color) else ''
             # Short standalone labels introduce course groups, not student notices.
             if len(item['text']) <= 80 and item['text'].rstrip().endswith(':'):
-                parts.append('<h2 class="section-title content-section">' + text + '</h2>')
+                parts.append('<h2 class="section-title content-section"' + color_style + '>' + text + '</h2>')
             else:
-                parts.append('<p class="about-list">' + text + '</p>')
+                parts.append('<p class="about-list"' + color_style + '>' + text + '</p>')
         else:
             list_items.append('<li>' + text + '</li>')
     if list_items:
