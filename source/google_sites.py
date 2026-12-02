@@ -147,6 +147,32 @@ def text_of(node: Node) -> str:
     return item(node)['text']
 
 
+def uniform_text_color(node: Node) -> str | None:
+    """Keep one explicit hex foreground shared by all visible paragraph text."""
+    colors: set[str | None] = set()
+
+    def walk(current: Node, inherited: str | None = None) -> None:
+        if not visible(current):
+            return
+        color = inherited
+        for declaration in (current.attrs.get('style') or '').split(';'):
+            name, separator, value = declaration.partition(':')
+            if separator and name.strip().lower() == 'color':
+                value = value.strip().lower()
+                color = value if re.fullmatch(r'#[0-9a-f]{3}(?:[0-9a-f]{3})?', value) else None
+                if color and len(color) == 4:
+                    color = '#' + ''.join(character * 2 for character in color[1:])
+        for child in current.children:
+            if isinstance(child, str):
+                if clean(child):
+                    colors.add(color)
+            else:
+                walk(child, color)
+
+    walk(node)
+    return next(iter(colors)) if len(colors) == 1 else None
+
+
 def blocks(root: Node) -> list[Node]:
     """Top-level text blocks, without duplicate paragraphs inside list items."""
     result = []
@@ -372,6 +398,9 @@ def parse_pages(pages: dict[str, str], previous: dict | None = None) -> dict:
             row = item(node)
             if node.tag == 'p':
                 row['kind'] = 'paragraph'
+                color = uniform_text_color(node)
+                if color:
+                    row['color'] = color
             result['teaching'].append(row)
     ensure_items(result['teaching'], 'teaching')
     link_blocks = parsed['links'][2]
