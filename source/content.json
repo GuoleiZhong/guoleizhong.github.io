@@ -973,7 +973,7 @@
       "text": "My research interests lie primarily in complex algebraic geometry and its interaction with dynamics."
     }
   ],
-  "retrieved": "2026-11-30",
+  "retrieved": "2026-12-02",
   "source": "https://sites.google.com/view/guoleizhongshomepage/home",
   "talkSections": [
     {
@@ -982,22 +982,30 @@
       "items": [
         {
           "category": "talk",
-          "detail": "Birational Geometry Seminar Fall 2026, Fudan University, 13 November 2026.",
-          "links": [
-            {
-              "end": 42,
-              "label": "Birational Geometry Seminar Fall 2026",
-              "start": 5,
-              "url": "https://xiaoweijiang-math.github.io/FDU_BGS"
-            }
-          ],
-          "text": "TBA, Birational Geometry Seminar Fall 2026, Fudan University, 13 November 2026.",
-          "title": "TBA",
+          "detail": "AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+          "links": [],
+          "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+          "title": "Fano threefolds arising from finite quotients of compactifications of the projective linear group",
           "year": 2026
         },
         {
           "category": "talk",
-          "detail": "NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, 18 September 2026.",
+          "detail": "Birational Geometry Seminar Fall 2026, SCMS, Fudan University, Shanghai, 13 November 2026.",
+          "links": [
+            {
+              "end": 127,
+              "label": "Birational Geometry Seminar Fall 2026",
+              "start": 90,
+              "url": "https://xiaoweijiang-math.github.io/FDU_BGS"
+            }
+          ],
+          "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Birational Geometry Seminar Fall 2026, SCMS, Fudan University, Shanghai, 13 November 2026.",
+          "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
+          "year": 2026
+        },
+        {
+          "category": "talk",
+          "detail": "NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, Yanji,18 September 2026.",
           "links": [
             {
               "end": 140,
@@ -1006,13 +1014,13 @@
               "url": "https://science.ybu.edu.cn/info/1200/2210.htm"
             }
           ],
-          "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, 18 September 2026.",
+          "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, Yanji,18 September 2026.",
           "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
           "year": 2026
         },
         {
           "category": "talk",
-          "detail": "Complex Geometry Seminar, IBS-CCG, 26 August 2026.",
+          "detail": "Complex Geometry Seminar, IBS-CCG, Daejeon, 26 August 2026.",
           "links": [
             {
               "end": 114,
@@ -1021,7 +1029,7 @@
               "url": "https://ccg.ibs.re.kr/event/compact-kahler-varieties-with-pseudo-effective-tangent-sheaf-and-a-dynamical-application/"
             }
           ],
-          "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Complex Geometry Seminar, IBS-CCG, 26 August 2026.",
+          "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Complex Geometry Seminar, IBS-CCG, Daejeon, 26 August 2026.",
           "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
           "year": 2026
         },
@@ -1803,22 +1811,30 @@
   "talks": [
     {
       "category": "talk",
-      "detail": "Birational Geometry Seminar Fall 2026, Fudan University, 13 November 2026.",
-      "links": [
-        {
-          "end": 42,
-          "label": "Birational Geometry Seminar Fall 2026",
-          "start": 5,
-          "url": "https://xiaoweijiang-math.github.io/FDU_BGS"
-        }
-      ],
-      "text": "TBA, Birational Geometry Seminar Fall 2026, Fudan University, 13 November 2026.",
-      "title": "TBA",
+      "detail": "AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+      "links": [],
+      "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+      "title": "Fano threefolds arising from finite quotients of compactifications of the projective linear group",
       "year": 2026
     },
     {
       "category": "talk",
-      "detail": "NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, 18 September 2026.",
+      "detail": "Birational Geometry Seminar Fall 2026, SCMS, Fudan University, Shanghai, 13 November 2026.",
+      "links": [
+        {
+          "end": 127,
+          "label": "Birational Geometry Seminar Fall 2026",
+          "start": 90,
+          "url": "https://xiaoweijiang-math.github.io/FDU_BGS"
+        }
+      ],
+      "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Birational Geometry Seminar Fall 2026, SCMS, Fudan University, Shanghai, 13 November 2026.",
+      "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
+      "year": 2026
+    },
+    {
+      "category": "talk",
+      "detail": "NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, Yanji,18 September 2026.",
       "links": [
         {
           "end": 140,
@@ -1827,13 +1843,13 @@
           "url": "https://science.ybu.edu.cn/info/1200/2210.htm"
         }
       ],
-      "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, 18 September 2026.",
+      "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, Yanji,18 September 2026.",
       "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
       "year": 2026
     },
     {
       "category": "talk",
-      "detail": "Complex Geometry Seminar, IBS-CCG, 26 August 2026.",
+      "detail": "Complex Geometry Seminar, IBS-CCG, Daejeon, 26 August 2026.",
       "links": [
         {
           "end": 114,
@@ -1842,7 +1858,7 @@
           "url": "https://ccg.ibs.re.kr/event/compact-kahler-varieties-with-pseudo-effective-tangent-sheaf-and-a-dynamical-application/"
         }
       ],
-      "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Complex Geometry Seminar, IBS-CCG, 26 August 2026.",
+      "text": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application, Complex Geometry Seminar, IBS-CCG, Daejeon, 26 August 2026.",
       "title": "Compact Kähler varieties with pseudo-effective tangent sheaf and a dynamical application",
       "year": 2026
     },
@@ -2609,20 +2625,31 @@
   ],
   "teaching": [
     {
-      "links": [
-        {
-          "end": 67,
-          "label": "Li Luo",
-          "start": 61,
-          "url": "https://math.ecnu.edu.cn/en/facultydetailen.html?uid=lluo"
-        }
-      ],
-      "text": "Fall 2026, Advanced Linear Algebra (H) (joint with Professor Li Luo), East China Normal University, Shanghai."
+      "kind": "paragraph",
+      "links": [],
+      "text": "For students attending my lectures: I prefer to discuss mathematics by email instead of social media. Please learn how to write a proper email before contacting me. You are also welcome to my office to ask questions (but please send me an e-mail one hour before your arrival)."
     },
     {
       "kind": "paragraph",
       "links": [],
-      "text": "For students attending my lectures: I prefer to discuss mathematics by email. Please learn how to write a proper email before contacting me. You are also welcome to come to my office to ask questions. Unless the matter is urgent, I do not respond to messages on social media."
+      "text": "Current and upcoming:"
+    },
+    {
+      "links": [],
+      "text": "Spring 2027, Algebraic Geometry (I) (Instructor), East China Normal University, Shanghai"
+    },
+    {
+      "links": [],
+      "text": "Spring 2027, Advanced Linear Algebra (H) (TA), East China Normal University, Shanghai."
+    },
+    {
+      "links": [],
+      "text": "Fall 2026, Advanced Linear Algebra (H) (TA), East China Normal University, Shanghai."
+    },
+    {
+      "kind": "paragraph",
+      "links": [],
+      "text": "Past:"
     },
     {
       "links": [],
