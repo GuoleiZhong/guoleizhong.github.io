@@ -290,6 +290,17 @@
     {
       "links": [
         {
+          "end": 59,
+          "label": "Algebraic Geometry Seminar",
+          "start": 33,
+          "url": "https://math.ecnu.edu.cn/xlv/AGS/present.html"
+        }
+      ],
+      "text": "I am co-organizing the bi-weekly Algebraic Geometry Seminar at ECNU."
+    },
+    {
+      "links": [
+        {
           "end": 61,
           "label": "u.nus.edu",
           "start": 52,
@@ -345,7 +356,8 @@
       "I am currently a research professor at School of Mathematical Sciences of East China Normal University (since March 2026).",
       "I was a Senior Researcher at Center for Complex Geometry of Institute for Basic Science (IBS-CCG) in the Republic of Korea from December 2024 to February 2026. Before that, I was a Postdoctoral Research Fellow there from January 2022 to November 2024.",
       "I received my Ph.D. from National University of Singapore under the supervision of De-Qi Zhang in October 2021. Prior to that, I got my B.Sc. from East China Normal University in June 2017.",
-      "I am working on complex algebraic geometry and its interaction with dynamics. Here is my CV."
+      "I am working on complex algebraic geometry and its interaction with dynamics. Here is my CV.",
+      "I am co-organizing the bi-weekly Algebraic Geometry Seminar at ECNU."
     ],
     "chineseName": "仲国磊",
     "cv": "https://drive.google.com/file/d/1513HYGd_Lk2NossJaoInV2qq6VvvtfrM/view?usp=drivesdk",
@@ -396,6 +408,12 @@
         "label": "East China Normal University",
         "start": 147,
         "url": "http://english.ecnu.edu.cn"
+      },
+      {
+        "end": 59,
+        "label": "Algebraic Geometry Seminar",
+        "start": 33,
+        "url": "https://math.ecnu.edu.cn/xlv/AGS/present.html"
       }
     ],
     "name": "Guolei Zhong",
@@ -473,28 +491,9 @@
     },
     {
       "appendixBy": null,
-      "citation": "Journal of Algebraic Geometry (to appear).",
-      "coauthors": "Jun-Muk Hwang",
-      "id": "paper-02",
-      "links": [
-        {
-          "end": 124,
-          "label": "arXiv",
-          "start": 119,
-          "url": "https://arxiv.org/abs/2607.10375"
-        }
-      ],
-      "sourceOrder": 2,
-      "sourceText": "(with Jun-Muk Hwang) Holomorphic symplectic geometry of elliptic surfaces, Journal of Algebraic Geometry (to appear). [arXiv]",
-      "status": "accepted",
-      "title": "Holomorphic symplectic geometry of elliptic surfaces",
-      "year": null
-    },
-    {
-      "appendixBy": null,
       "citation": "Algebraic Geometry (to appear).",
       "coauthors": "Masataka Iwai and Shin-ichi Matsumura",
-      "id": "paper-03",
+      "id": "paper-02",
       "links": [
         {
           "end": 173,
@@ -503,11 +502,30 @@
           "url": "https://arxiv.org/abs/2309.09489"
         }
       ],
-      "sourceOrder": 3,
+      "sourceOrder": 2,
       "sourceText": "(with Masataka Iwai and Shin-ichi Matsumura) Positivity of tangent sheaves of projective varieties -- the structure of MRC fibrations, Algebraic Geometry (to appear). [arXiv]",
       "status": "accepted",
       "title": "Positivity of tangent sheaves of projective varieties -- the structure of MRC fibrations",
       "year": null
+    },
+    {
+      "appendixBy": null,
+      "citation": "Journal of Algebraic Geometry, 36 (2027), no. 1, 161-195.",
+      "coauthors": "Jun-Muk Hwang",
+      "id": "paper-03",
+      "links": [
+        {
+          "end": 139,
+          "label": "arXiv",
+          "start": 134,
+          "url": "https://arxiv.org/abs/2607.10375"
+        }
+      ],
+      "sourceOrder": 3,
+      "sourceText": "(with Jun-Muk Hwang) Holomorphic symplectic geometry of elliptic surfaces, Journal of Algebraic Geometry, 36 (2027), no. 1, 161-195. [arXiv]",
+      "status": "published",
+      "title": "Holomorphic symplectic geometry of elliptic surfaces",
+      "year": 2027
     },
     {
       "appendixBy": null,
@@ -973,7 +991,7 @@
       "text": "My research interests lie primarily in complex algebraic geometry and its interaction with dynamics."
     }
   ],
-  "retrieved": "2026-12-02",
+  "retrieved": "2026-12-06",
   "source": "https://sites.google.com/view/guoleizhongshomepage/home",
   "talkSections": [
     {
@@ -2637,7 +2655,7 @@
     },
     {
       "links": [],
-      "text": "Spring 2027, Algebraic Geometry (I) (Instructor), East China Normal University, Shanghai"
+      "text": "Spring 2027, Algebraic Geometry (I) (Instructor), East China Normal University, Shanghai."
     },
     {
       "links": [],
