@@ -20,6 +20,7 @@ on:
       - 'home/index.html'
       - 'research/index.html'
       - 'talks/index.html'
+      - 'travel-conference/index.html'
       - 'teaching/index.html'
       - 'links/index.html'
       - 'assets/**'
@@ -81,8 +82,8 @@ jobs:
         run: |
           # Never stage downloaded scripts, workflow changes, or arbitrary paths.
           git add -A -- \
-            index.html research.html talks.html teaching.html links.html 404.html \
-            home/index.html research/index.html talks/index.html teaching/index.html links/index.html \
+            index.html research.html talks.html travel-conference.html teaching.html links.html 404.html \
+            home/index.html research/index.html talks/index.html travel-conference/index.html teaching/index.html links/index.html \
             source/content.json source/local-files.json source/sync-state.json \
             assets/images/banner.webp assets/images/guolei-zhong-huangshan.webp \
             ':(glob)files/*.pdf'
@@ -116,11 +117,11 @@ jobs:
           root = Path.cwd()
           site = Path(os.environ['RUNNER_TEMP']) / 'pages-site'
           site.mkdir()
-          for name in ('.nojekyll', 'index.html', 'research.html', 'talks.html', 'teaching.html', 'links.html', '404.html'):
+          for name in ('.nojekyll', 'index.html', 'research.html', 'talks.html', 'travel-conference.html', 'teaching.html', 'links.html', '404.html'):
               shutil.copy2(root / name, site / name)
           if (root / 'CNAME').is_file():
               shutil.copy2(root / 'CNAME', site / 'CNAME')
-          for name in ('home', 'research', 'talks', 'teaching', 'links'):
+          for name in ('home', 'research', 'talks', 'travel-conference', 'teaching', 'links'):
               (site / name).mkdir()
               shutil.copy2(root / name / 'index.html', site / name / 'index.html')
           for name in ('assets', 'files'):
