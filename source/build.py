@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'source/content.json').read_text(encoding='utf-8'))
 LOCAL = json.loads((ROOT / 'source/local-files.json').read_text(encoding='utf-8'))
 STYLE_VERSION = sha256((ROOT / 'assets/style.css').read_bytes()).hexdigest()[:12]
-NAV = [('index.html', 'Home'), ('research.html', 'Research'), ('talks.html', 'Talks'), ('teaching.html', 'Teaching'), ('links.html', 'Links')]
+NAV = [('index.html', 'Home'), ('research.html', 'Research'), ('talks.html', 'Talks'), ('travel-conference.html', 'Travel & Conference'), ('teaching.html', 'Teaching'), ('links.html', 'Links')]
 
 def esc(value: object) -> str:
     return escape(str(value), quote=True)
@@ -52,9 +52,9 @@ def profiles() -> str:
 
 def page(filename: str, title: str, body: str, description: str) -> None:
     is_home = filename == 'index.html'
-    nav = ''.join(f'<a href="{path}"' + (' aria-current="page"' if filename == path else '') + f'>{label}</a>' for path, label in NAV)
+    nav = ''.join(f'<a href="{path}"' + (' aria-current="page"' if filename == path else '') + f'>{esc(label)}</a>' for path, label in NAV)
     heading = '<span>Welcome to the homepage of</span><span class="name-line">Guolei ZHONG <span class="chinese-name" lang="zh-Hans">仲国磊</span></span>' if is_home else esc(title)
-    doc_title = 'Guolei ZHONG 仲国磊' if is_home else title + ' | Guolei ZHONG'
+    doc_title = esc('Guolei ZHONG 仲国磊' if is_home else title + ' | Guolei ZHONG')
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{doc_title}</title><meta name="description" content="{esc(description)}"><meta name="author" content="Guolei Zhong">
@@ -114,6 +114,27 @@ def talks() -> str:
         result += ''.join('<li>' + link_text(t['text'], t['links']) + '</li>' for t in items) + '</ul></section>'
     return result
 
+def travel_conference() -> str:
+    parts, list_items = [], []
+    for item in DATA.get('travelItems', []):
+        text = link_text(item['text'], item['links'], plain_emails=True)
+        color = item.get('color', '')
+        color_style = f' style="color:{color}"' if re.fullmatch(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?', color) else ''
+        if item.get('kind') == 'listitem':
+            list_items.append('<li' + color_style + '>' + text + '</li>')
+            continue
+        if list_items:
+            parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
+            list_items = []
+        if item.get('kind') == 'heading':
+            parts.append('<h2 class="section-title content-section"' + color_style + '>' + text + '</h2>')
+        else:
+            parts.append('<p' + color_style + '>' + text + '</p>')
+    if list_items:
+        parts.append('<ul class="academic-list notes-list">' + ''.join(list_items) + '</ul>')
+    return ''.join(parts)
+
+
 def teaching() -> str:
     parts, list_items = [], []
     for item in DATA['teaching']:
@@ -142,10 +163,11 @@ if __name__ == '__main__':
     page('index.html', 'Home', home(), 'Academic homepage of Guolei Zhong. ' + DATA['profile'].get('researchInterest', 'Complex algebraic geometry and dynamics.'))
     page('research.html', 'Research', research(), 'Publications, preprints, and research notes by Guolei Zhong in complex algebraic geometry and dynamics.')
     page('talks.html', 'Talks', talks(), 'Research talks, lecture slides, and reading seminars by Guolei Zhong.')
+    page('travel-conference.html', 'Travel & Conference', travel_conference(), 'Academic visits, travel, and conferences of Guolei Zhong.')
     page('teaching.html', 'Teaching', teaching(), 'Teaching by Guolei Zhong at East China Normal University and the National University of Singapore.')
     page('links.html', 'Links', links(), 'Collaborators and mentors of Guolei Zhong.')
     page('404.html', 'Page not found', '<section class="not-found"><p>This page may have moved.</p><p><a href="index.html">Return to the homepage</a></p></section>', 'This page could not be found.')
-    for old, dest in [('home', 'index.html'), ('research', 'research.html'), ('talks', 'talks.html'), ('teaching', 'teaching.html'), ('links', 'links.html')]:
+    for old, dest in [('home', 'index.html'), ('research', 'research.html'), ('talks', 'talks.html'), ('travel-conference', 'travel-conference.html'), ('teaching', 'teaching.html'), ('links', 'links.html')]:
         folder = ROOT / old
         folder.mkdir(exist_ok=True)
         (folder / 'index.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../{dest}"><title>Guolei ZHONG</title></head><body><p>This page has moved. <a href="../{dest}">Continue to the new page</a>.</p></body></html>', encoding='utf-8')
@@ -155,4 +177,4 @@ if __name__ == '__main__':
     for filename, label in NAV:
         text = text.replace(f'href="{filename}"', f'href="/{filename}"')
     fallback.write_text(text, encoding='utf-8')
-    print('Built 6 pages and 5 legacy redirects.')
+    print('Built 7 pages and 6 legacy redirects.')
