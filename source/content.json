@@ -991,7 +991,7 @@
       "text": "My research interests lie primarily in complex algebraic geometry and its interaction with dynamics."
     }
   ],
-  "retrieved": "2026-12-06",
+  "retrieved": "2026-12-07",
   "source": "https://sites.google.com/view/guoleizhongshomepage/home",
   "talkSections": [
     {
@@ -2693,6 +2693,428 @@
     {
       "links": [],
       "text": "Fall 2018, GEH1036/GEK1505, Living with Mathematics (Tutor), National University of Singapore, Singapore."
+    }
+  ],
+  "travelItems": [
+    {
+      "color": "#000000",
+      "kind": "heading",
+      "links": [],
+      "text": "Upcoming:"
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 58,
+          "label": "De-Qi Zhang",
+          "start": 47,
+          "url": "https://blog.nus.edu.sg/matzdq/"
+        }
+      ],
+      "text": "From 16 January 2027 to 23 January 2027, visit De-Qi Zhang, National University of Singapore, Singapore."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 58,
+          "label": "Feng Shao",
+          "start": 49,
+          "url": "https://math.xmu.edu.cn/info/1083/37290.htm"
+        }
+      ],
+      "text": "From 10 December 2026 to 15 December 2026, visit Feng Shao, Xiamen University, Xiamen."
+    },
+    {
+      "color": "#000000",
+      "kind": "heading",
+      "links": [],
+      "text": "Past:"
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 114,
+          "label": "KAIST–ECNU Joint Workshop on Geometric Analysis and Differential Geometry",
+          "start": 41,
+          "url": "https://mathbeomjun.github.io/files/KAIST-ECNU_Workshop_2026_Program.pdf"
+        }
+      ],
+      "text": "From 5 November 2026 to 8 November 2026, KAIST–ECNU Joint Workshop on Geometric Analysis and Differential Geometry, Department of Mathematical Sciences, KAIST, Daejeon."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 77,
+          "label": "2026 Work Shop on Algebraic Geometry",
+          "start": 41,
+          "url": "https://scms.fudan.edu.cn/info/6203/13162.htm"
+        }
+      ],
+      "text": "From 25 October 2026 to 31 October 2026, 2026 Work Shop on Algebraic Geometry, SCMS, Fudan University, Shanghai."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 95,
+          "label": "NENU–ECNU–YBU Joint Forum for Young Mathematicians",
+          "start": 45,
+          "url": "https://science.ybu.edu.cn/info/1200/2210.htm"
+        }
+      ],
+      "text": "From 17 September 2026 to 20 September 2026, NENU–ECNU–YBU Joint Forum for Young Mathematicians, Department of Mathematics, College of Science, Yanbian University, Yanji."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 58,
+          "label": "Jun-Muk Hwang",
+          "start": 45,
+          "url": "https://mathscinet.ams.org/mathscinet/author?authorId=362260"
+        }
+      ],
+      "text": "From 17 August 2026 to 29 August 2026, visit Jun-Muk Hwang, IBS-CCG, Daejeon."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 49,
+          "label": "Fei Hu",
+          "start": 43,
+          "url": "https://sites.google.com/view/feihu90s/"
+        }
+      ],
+      "text": "From 26 April 2026 to 28 April 2026, visit Fei Hu, Nanjing University, Nanjing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 69,
+          "label": "Algebraic Geometry Workshop 2026",
+          "start": 37,
+          "url": "https://ymsc.tsinghua.edu.cn/en/info/1060/3751.htm"
+        }
+      ],
+      "text": "From 23 April 2026 to 25 April 2026, Algebraic Geometry Workshop 2026, Tsinghua University, Beijing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 85,
+          "label": "Workshop on Fano Spherical varieties -- 2026",
+          "start": 41,
+          "url": "https://sites.google.com/view/wfsv2026"
+        }
+      ],
+      "text": "From 2 February 2026 to 6 February 2026, Workshop on Fano Spherical varieties -- 2026, Gyeongsang National University, Jinju."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 101,
+          "label": "Workshop on Algebraic Geometry and Complex Geometry in Osaka",
+          "start": 41,
+          "url": "https://masataka123.github.io/AGCG_Osaka_2026/"
+        }
+      ],
+      "text": "From 26 January 2026 to 30 January 2026, Workshop on Algebraic Geometry and Complex Geometry in Osaka, Osaka University (Toyonaka Campus), Osaka."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 92,
+          "label": "Conference on Recent Progress in Algebraic Geometry",
+          "start": 41,
+          "url": "https://math.ecnu.edu.cn/academia/gpag2025.html"
+        }
+      ],
+      "text": "From 15 October 2025 to 19 October 2025, Conference on Recent Progress in Algebraic Geometry, School of Mathematical Sciences, East China Normal University, Shanghai."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 83,
+          "label": "Arithmetic Dynamics and Diophantine Geometry",
+          "start": 39,
+          "url": "https://ims.nus.edu.sg/events/arithmeticdynamics/"
+        }
+      ],
+      "text": "From 25 August 2025 to 29 August 2025, Arithmetic Dynamics and Diophantine Geometry, Institute for Mathematical Sciences (IMS), National University of Singapore, Singapore."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 86,
+          "label": "Summer Mathematical School \"Algebra and Geometry\"",
+          "start": 37,
+          "url": "http://www.bogomolov-lab.ru/SHKOLA2025/index.html"
+        }
+      ],
+      "text": "From 2 August 2025 to 7 August 2025, Summer Mathematical School \"Algebra and Geometry\", Suzdal."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 87,
+          "label": "Conference on Algebraic Geometry and its Applications",
+          "start": 34,
+          "url": "https://sites.google.com/view/feihu90s/conferences/2025-nanjing-ag-conference?authuser=0"
+        }
+      ],
+      "text": "From 29 April 2025 to 3 May 2025, Conference on Algebraic Geometry and its Applications, Nanjing University, Nanjing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 53,
+          "label": "Sheng Meng",
+          "start": 43,
+          "url": "https://sites.google.com/view/shengmeng/home"
+        }
+      ],
+      "text": "From 14 March 2025 to 28 March 2025, visit Sheng Meng, East China Normal University, Shanghai."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 58,
+          "label": "Qifeng Li",
+          "start": 49,
+          "url": "https://faculty.sdu.edu.cn/qifengli_mathcag/en/index/1459482/list/index.htm"
+        }
+      ],
+      "text": "From 10 November 2024 to 19 November 2024, visit Qifeng Li, Shandong University, Jinan."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 150,
+          "label": "Conference on Recent Progress in Algebraic Geometry (In celebration of Professor Yongnam Lee's 60th birthday)",
+          "start": 41,
+          "url": "https://sites.google.com/view/crpag/home"
+        }
+      ],
+      "text": "From 4 November 2024 to 8 November 2024, Conference on Recent Progress in Algebraic Geometry (In celebration of Professor Yongnam Lee's 60th birthday), SKYBAY Hotel Gyeongpo, 476 Haean-ro, Gangneung-si, Gangwon-do."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 131,
+          "label": "Workshop on Algebraic Geometry over complex number field or in positive characteristic",
+          "start": 45,
+          "url": "https://masataka123.github.io/tangent_anticanonical/"
+        }
+      ],
+      "text": "From 17 September 2024 to 20 September 2024, Workshop on Algebraic Geometry over complex number field or in positive characteristic, Osaka Metropolitan University (Sugimoto Campus), Osaka."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 91,
+          "label": "2024 Seoul Workshop on Complex Geometry and Analysis",
+          "start": 39,
+          "url": "https://sites.google.com/view/2024cg/home?authuser=0"
+        }
+      ],
+      "text": "From 26 August 2024 to 28 August 2024, 2024 Seoul Workshop on Complex Geometry and Analysis, Seoul National University, Seoul."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 72,
+          "label": "Workshop on Algebraic Geometry in Busan",
+          "start": 33,
+          "url": "https://ccg.ibs.re.kr/event/2024-0514-0516/"
+        }
+      ],
+      "text": "From 14 May 2024 to 16 May 2024, Workshop on Algebraic Geometry in Busan, La Valse Hotel, Busan."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 82,
+          "label": "Complex Algebraic Geometry and Related topics",
+          "start": 37,
+          "url": "http://www.mcm.ac.cn/events/programs/202401/t20240122_768739.html"
+        }
+      ],
+      "text": "From 22 April 2024 to 26 April 2024, Complex Algebraic Geometry and Related topics, Morningside Center of Mathematics, Chinese Academy of Sciences, Beijing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 58,
+          "label": "Jeong-Seop Kim",
+          "start": 44,
+          "url": "https://sites.google.com/view/jeongseop/"
+        }
+      ],
+      "text": "From 8 April 2024 to 9 April 2024, visiting Jeong-Seop Kim, HCMC, KIAS, Seoul."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 113,
+          "label": "School and Workshop on Moduli, K-trivial Varieties, and Related Topics",
+          "start": 43,
+          "url": "https://ccg.ibs.re.kr/event/2024-02-21-29/"
+        }
+      ],
+      "text": "From 21 February 2024 to 29 February 2024, School and Workshop on Moduli, K-trivial Varieties, and Related Topics, IBS Science Culture Center, Daejeon."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 62,
+          "label": "Juanyong Wang",
+          "start": 49,
+          "url": "https://www.researchgate.net/profile/Juanyong-Wang"
+        }
+      ],
+      "text": "From 7 January 2024 to 14 January 2024, visiting Juanyong Wang, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 55,
+          "label": "Yong Hu",
+          "start": 48,
+          "url": "https://www.researchgate.net/profile/Yong-Hu-14"
+        }
+      ],
+      "text": "From 4 January 2024 to 7 January 2024, visiting Yong Hu, Shanghai Jiao Tong University, Shanghai."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 83,
+          "label": "Workshop on Classical Algebraic Geometry",
+          "start": 43,
+          "url": "https://ccg.ibs.re.kr/event/2023-12-12-15/"
+        }
+      ],
+      "text": "From 12 December 2023 to 15 December 2023, Workshop on Classical Algebraic Geometry, IBS Science Culture Center, Daejeon."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 74,
+          "label": "Algebraic Geometry in East Asia",
+          "start": 43,
+          "url": "http://events.kias.re.kr/h/AGEA23/"
+        }
+      ],
+      "text": "From 06 November 2023 to 10 November 2023, Algebraic Geometry in East Asia, Korea Institute for Advanced Study (KIAS), Seoul."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 82,
+          "label": "Fano varieties, their Geometry and Moduli",
+          "start": 41,
+          "url": "http://events.kias.re.kr/h/FVGM/?pageNo=5049"
+        }
+      ],
+      "text": "From 30 October 2023 to 3 November 2023, Fano varieties, their Geometry and Moduli, Korea Institute for advanced Study (KIAS), Seoul."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 153,
+          "label": "A Journey through Algebraic and Complex Geometry (In celebration of Professor Jun-Muk Hwang's 60th birthday)",
+          "start": 45,
+          "url": "http://sites.google.com/view/complex-geometry/home"
+        }
+      ],
+      "text": "From 11 September 2023 to 15 September 2023, A Journey through Algebraic and Complex Geometry (In celebration of Professor Jun-Muk Hwang's 60th birthday), Lotte Resort, Buyeo."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 172,
+          "label": "Recent Developments in Algebraic Geometry, Arithmetic and Dynamics Part 2 (In celebration of Professor De-Qi Zhang's 61st birthday)",
+          "start": 41,
+          "url": "https://ims.nus.edu.sg/events/recent-developments-in-algebraic-geometry-arithmetic-and-dynamics2/"
+        }
+      ],
+      "text": "From 21 August 2023 to 1 September 2023, Recent Developments in Algebraic Geometry, Arithmetic and Dynamics Part 2 (In celebration of Professor De-Qi Zhang's 61st birthday) (Week 2 & 3), Institute for Mathematical Sciences (IMS), National University of Singapore, Singapore."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 99,
+          "label": "2023 Conference on Algebraic Geometry and Related Topics in Nanjing",
+          "start": 32,
+          "url": "https://math.nju.edu.cn/fzlm/xshy19082/20230325/i240764.html"
+        }
+      ],
+      "text": "From 8 May 2023 to 12 May 2023, 2023 Conference on Algebraic Geometry and Related Topics in Nanjing, Department of Mathematics, Nanjing University, Nanjing."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 102,
+          "label": "Conference on Complex Analysis, Complex Geometry and Dynamics",
+          "start": 41,
+          "url": "https://sites.google.com/view/sibony-conference/home"
+        }
+      ],
+      "text": "From 5 December 2022 to 9 December 2022, Conference on Complex Analysis, Complex Geometry and Dynamics (in memory of Nessim Sibony), Laboratoire de Mathématiques d'Orsay, Université Paris-Saclay, Orsay."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 51,
+          "label": "Sheng Meng",
+          "start": 41,
+          "url": "https://sites.google.com/view/shengmeng/home"
+        }
+      ],
+      "text": "From 18 July 2022 to 22 July 2022, visit Sheng Meng, Korea Institute for Advanced Study, Seoul."
+    },
+    {
+      "kind": "listitem",
+      "links": [
+        {
+          "end": 53,
+          "label": "Sheng Meng",
+          "start": 43,
+          "url": "https://sites.google.com/view/shengmeng/home"
+        }
+      ],
+      "text": "From 18 April 2022 to 24 April 2022, visit Sheng Meng, Korea Institute for Advanced Study, Seoul."
     }
   ]
 }
