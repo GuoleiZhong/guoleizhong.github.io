@@ -22,16 +22,15 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from google_sites import ParseError, parse_pages
+from google_sites import PAGES, ParseError, parse_pages
 
 
 BASE = "https://sites.google.com/view/guoleizhongshomepage/"
-PAGES = ("home", "research", "talks", "teaching", "links")
 MAX_PAGE = 4_000_000
 MAX_PDF = 24_000_000
 MAX_IMAGE = 20_000_000
 FIXED_OUTPUTS = {
-    "index.html", "research.html", "talks.html", "teaching.html", "links.html", "404.html",
+    "index.html", "research.html", "talks.html", "travel-conference.html", "teaching.html", "links.html", "404.html",
     *(f"{page}/index.html" for page in PAGES),
     "source/content.json", "source/local-files.json", "source/sync-state.json",
     "assets/images/banner.webp", "assets/images/guolei-zhong-huangshan.webp",
@@ -205,7 +204,7 @@ def write_json(path: Path, value: dict) -> None:
 
 
 def guard_item_loss(previous: dict, current: dict, allow: bool) -> None:
-    for key in ("publications", "talks", "teaching", "collaborators", "homeItems"):
+    for key in ("publications", "talks", "travelItems", "teaching", "collaborators", "homeItems"):
         old, new = previous.get(key, []), current.get(key, [])
         if not isinstance(old, list) or not isinstance(new, list):
             raise SyncError(f"Invalid content collection: {key}")
