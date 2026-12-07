@@ -1,4 +1,4 @@
-"""Read the five published Google Sites pages without browser/runtime packages.
+"""Read the published Google Sites pages without browser/runtime packages.
 
 The Google Sites HTML is data, never executable input. Missing page identities or
 section boundaries raise ParseError so the caller can keep its last good copy.
@@ -12,7 +12,8 @@ import re
 from urllib.parse import urlsplit
 
 SOURCE_BASE = 'https://sites.google.com/view/guoleizhongshomepage/'
-PAGES = ('home', 'research', 'talks', 'teaching', 'links')
+PAGES = ('home', 'research', 'talks', 'travel-conference', 'teaching', 'links')
+PAGE_LABELS = {'travel-conference': 'Travel & Conference'}
 VOID_TAGS = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
 IGNORED_TAGS = frozenset(('script', 'style', 'template', 'noscript', 'nav'))
 BLOCK_TAGS = frozenset(('p', 'li', 'h1', 'h2', 'h3', 'h4', 'small', 'figcaption'))
@@ -197,7 +198,8 @@ def document(html: str, page: str) -> tuple[Node, Node, list[Node]]:
     parser.close()
     nodes = list(parser.root.nodes())
     title = next((text_of(n) for n in nodes if n.tag == 'title'), '')
-    expected = 'Guolei ZHONG' + ('' if page == 'home' else ' - ' + page.title())
+    label = PAGE_LABELS.get(page, page.title())
+    expected = 'Guolei ZHONG' + ('' if page == 'home' else ' - ' + label)
     if clean(title).casefold() != expected.casefold():
         raise ParseError(f'{page}: missing or unexpected published page title')
     mains = [n for n in nodes if n.tag == 'main' or n.attrs.get('role') == 'main']
@@ -214,7 +216,7 @@ def document(html: str, page: str) -> tuple[Node, Node, list[Node]]:
     if page == 'home':
         identity = any('guolei zhong' in h.casefold() for h in headings)
     else:
-        identity = any(h.casefold() == page for h in headings)
+        identity = any(h.casefold() == label.casefold() for h in headings)
     if not identity:
         raise ParseError(f'{page}: missing page heading')
     return parser.root, root, blocks(root)
@@ -379,6 +381,29 @@ def talk_data(page_blocks: list[Node]) -> dict:
     return {'talkSections': sections, 'talks': talks}
 
 
+def travel_data(root: Node, page_blocks: list[Node]) -> dict:
+    """Preserve travel headings, paragraphs, list items and links in source order."""
+    banner = next(n for n in root.nodes() if n.tag == 'main' or n.attrs.get('role') == 'main')
+    banner_nodes = set(banner.nodes())
+    rows = []
+    for node in page_blocks:
+        if node in banner_nodes:
+            continue
+        row = item(node)
+        if node.tag == 'li':
+            row['kind'] = 'listitem'
+        elif node.tag in ('h1', 'h2', 'h3', 'h4') or (node.tag == 'p' and len(row['text']) <= 80 and row['text'].endswith(':')):
+            row['kind'] = 'heading'
+        else:
+            row['kind'] = 'paragraph'
+        color = uniform_text_color(node)
+        if color:
+            row['color'] = color
+        rows.append(row)
+    ensure_items(rows, 'travel-conference')
+    return {'travelItems': rows}
+
+
 def parse_pages(pages: dict[str, str], previous: dict | None = None) -> dict:
     """Parse all pages atomically, raising ParseError on unsupported structure."""
     missing = set(PAGES) - pages.keys()
@@ -392,6 +417,7 @@ def parse_pages(pages: dict[str, str], previous: dict | None = None) -> dict:
     result['profile']['profiles'] = result.pop('_profiles')
     result['profile']['researchInterest'] = ' '.join(i['text'] for i in result['researchIntroItems'])
     result.update(talk_data(parsed['talks'][2]))
+    result.update(travel_data(parsed['travel-conference'][1], parsed['travel-conference'][2]))
     result['teaching'] = []
     for node in parsed['teaching'][2]:
         if node.tag in ('li', 'p'):
