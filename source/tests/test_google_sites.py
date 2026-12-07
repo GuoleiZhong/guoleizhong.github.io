@@ -1,4 +1,4 @@
-"""Regression fixtures are the five real published pages, with UI/scripts stripped."""
+"""Regression fixtures are the real published pages, with UI/scripts stripped."""
 from copy import deepcopy
 from pathlib import Path
 import re
@@ -6,10 +6,9 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from google_sites import DocumentParser, ParseError, item, parse_pages, safe_url
+from google_sites import PAGES, DocumentParser, ParseError, item, parse_pages, safe_url
 
 FIXTURES = Path(__file__).parent / 'fixtures'
-PAGES = ('home', 'research', 'talks', 'teaching', 'links')
 
 
 class GoogleSitesTests(unittest.TestCase):
@@ -35,12 +34,26 @@ class GoogleSitesTests(unittest.TestCase):
         self.assertIn('sitesv-images', data['bannerUrl'])
         self.assertEqual([s['heading'] for s in data['talkSections']], ['Talks in 2026:', 'Talks before 2026:', 'Reading seminar:'])
         self.assertEqual(data['publications'][2]['sourceText'].count('170646'), 1)
-        for group in ('homeItems', 'researchIntroItems', 'notes', 'talks', 'teaching', 'collaborators', 'publications'):
+        for group in ('homeItems', 'researchIntroItems', 'notes', 'talks', 'teaching', 'travelItems', 'collaborators', 'publications'):
             for row in data[group]:
                 text = row.get('text', row.get('sourceText'))
                 for link in row['links']:
                     self.assertEqual(text[link['start']:link['end']], link['label'])
                     self.assertIsNotNone(safe_url(link['url']))
+
+    def test_travel_page_retains_sections_entries_and_exact_links(self):
+        rows = self.content['travelItems']
+        self.assertEqual([row['text'] for row in rows if row['kind'] == 'heading'], ['Upcoming:', 'Past:'])
+        entries = [row for row in rows if row['kind'] == 'listitem']
+        self.assertEqual(len(entries), 34)
+        self.assertIn('16 January 2027', entries[0]['text'])
+        self.assertIn('18 April 2022', entries[-1]['text'])
+        self.assertEqual(sum(len(row['links']) for row in rows), 34)
+        self.assertNotIn('Travel & Conference', [row['text'] for row in rows])
+        pages = deepcopy(self.pages)
+        del pages['travel-conference']
+        with self.assertRaisesRegex(ParseError, 'travel-conference'):
+            parse_pages(pages, self.content)
 
     def test_missing_or_wrong_page_identity_is_rejected(self):
         cases = [('home', 'role="main"', 'role="region"'),
