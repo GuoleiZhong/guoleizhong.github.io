@@ -260,6 +260,50 @@ class SyncIntegrationTests(unittest.TestCase):
         pdf_requests = [url for url, _ in self.google.requests if 'drive.usercontent.google.com' in url]
         self.assertEqual(len(pdf_requests), len(self.google.pdfs))
 
+    def test_travel_page_navigation_redirect_and_future_updates(self):
+        html = (self.root / 'travel-conference.html').read_text()
+        data = json.loads((self.root / 'source/content.json').read_text())
+        from html import escape
+        positions = [html.index(escape(label, quote=True))
+                     for label in ('Upcoming:', 'Past:')]
+        self.assertLess(*positions)
+        self.assertIn('16 January 2027', html)
+        self.assertIn('18 April 2022', html)
+        for row in data['travelItems']:
+            for link in row['links']:
+                self.assertIn('href="' + escape(link['url'], quote=True) + '"', html)
+        for name in ('index.html', 'research.html', 'talks.html', 'teaching.html', 'links.html'):
+            nav = (self.root / name).read_text().split('</nav>')[0]
+            self.assertLess(nav.index('href="talks.html"'), nav.index('href="travel-conference.html"'))
+            self.assertLess(nav.index('href="travel-conference.html"'), nav.index('href="teaching.html"'))
+        redirect = (self.root / 'travel-conference/index.html').read_text()
+        self.assertIn('../travel-conference.html', redirect)
+        self.google.pages['travel-conference'] = self.pages['travel-conference'].replace('16 January 2027', '17 January 2027')
+        changed = self.mirror()
+        self.assertIn('travel-conference.html', changed)
+        html = (self.root / 'travel-conference.html').read_text()
+        self.assertIn('17 January 2027', html)
+        self.assertNotIn('16 January 2027', html)
+        self.assertEqual(self.mirror(), [])
+
+    def test_invalid_travel_page_and_large_removal_preserve_published_site(self):
+        before = tree_bytes(self.root)
+        self.google.pages['travel-conference'] = '<html><title>Sign in</title></html>'
+        with self.assertRaises(ParseError):
+            self.mirror()
+        self.assertEqual(tree_bytes(self.root), before)
+        source = self.pages['travel-conference']
+        self.google.pages['travel-conference'] = re.sub(r'<li\b[^>]*>.*?</li>', '', source, flags=re.S)
+        with self.assertRaisesRegex(sync.SyncError, 'Unexpected loss of travelItems'):
+            self.mirror()
+        self.assertEqual(tree_bytes(self.root), before)
+        self.mirror(allow_large_removal=True)
+        html = (self.root / 'travel-conference.html').read_text()
+        self.assertIn('Upcoming:', html)
+        self.assertIn('Past:', html)
+        self.assertNotIn('16 January 2027', html)
+        self.assertEqual(self.mirror(), [])
+
     def test_email_addresses_remain_plain_text_without_domain_or_mail_links(self):
         for separator in ('[AT]', '[At]', '@'):
             with self.subTest(separator=separator):
