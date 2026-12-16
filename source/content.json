@@ -491,22 +491,22 @@
     },
     {
       "appendixBy": null,
-      "citation": "Algebraic Geometry (to appear).",
+      "citation": "Algebraic Geometry, 14 (2027), no. 1, 113-148.",
       "coauthors": "Masataka Iwai and Shin-ichi Matsumura",
       "id": "paper-02",
       "links": [
         {
-          "end": 173,
+          "end": 188,
           "label": "arXiv",
-          "start": 168,
+          "start": 183,
           "url": "https://arxiv.org/abs/2309.09489"
         }
       ],
       "sourceOrder": 2,
-      "sourceText": "(with Masataka Iwai and Shin-ichi Matsumura) Positivity of tangent sheaves of projective varieties -- the structure of MRC fibrations, Algebraic Geometry (to appear). [arXiv]",
-      "status": "accepted",
+      "sourceText": "(with Masataka Iwai and Shin-ichi Matsumura) Positivity of tangent sheaves of projective varieties -- the structure of MRC fibrations, Algebraic Geometry, 14 (2027), no. 1, 113-148. [arXiv]",
+      "status": "published",
       "title": "Positivity of tangent sheaves of projective varieties -- the structure of MRC fibrations",
-      "year": null
+      "year": 2027
     },
     {
       "appendixBy": null,
@@ -515,14 +515,20 @@
       "id": "paper-03",
       "links": [
         {
-          "end": 139,
-          "label": "arXiv",
+          "end": 141,
+          "label": "Journal",
           "start": 134,
+          "url": "https://pubs.ams.org/JAG/2027-36-01/S1056-3911-2026-00870-3"
+        },
+        {
+          "end": 148,
+          "label": "arXiv",
+          "start": 143,
           "url": "https://arxiv.org/abs/2607.10375"
         }
       ],
       "sourceOrder": 3,
-      "sourceText": "(with Jun-Muk Hwang) Holomorphic symplectic geometry of elliptic surfaces, Journal of Algebraic Geometry, 36 (2027), no. 1, 161-195. [arXiv]",
+      "sourceText": "(with Jun-Muk Hwang) Holomorphic symplectic geometry of elliptic surfaces, Journal of Algebraic Geometry, 36 (2027), no. 1, 161-195. [Journal][arXiv]",
       "status": "published",
       "title": "Holomorphic symplectic geometry of elliptic surfaces",
       "year": 2027
@@ -991,7 +997,7 @@
       "text": "My research interests lie primarily in complex algebraic geometry and its interaction with dynamics."
     }
   ],
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-16",
   "source": "https://sites.google.com/view/guoleizhongshomepage/home",
   "talkSections": [
     {
@@ -1000,10 +1006,25 @@
       "items": [
         {
           "category": "talk",
-          "detail": "AG seminar, Xiamen University, Xiamen, 14 December 2026.",
-          "links": [],
-          "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+          "detail": "Algebraic Geometry Seminar, Xiamen University, Xiamen, 14 December 2026.",
+          "links": [
+            {
+              "end": 125,
+              "label": "Algebraic Geometry Seminar",
+              "start": 99,
+              "url": "https://tianyuan.xmu.edu.cn/info/1591/33211.htm"
+            }
+          ],
+          "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, Algebraic Geometry Seminar, Xiamen University, Xiamen, 14 December 2026.",
           "title": "Fano threefolds arising from finite quotients of compactifications of the projective linear group",
+          "year": 2026
+        },
+        {
+          "category": "talk",
+          "detail": "Workshop on Algebraic Geometry, Xiamen University, Xiamen, 13 December 2026.",
+          "links": [],
+          "text": "Projective varieties with an abelian group action of maximal dynamical rank, Workshop on Algebraic Geometry, Xiamen University, Xiamen, 13 December 2026.",
+          "title": "Projective varieties with an abelian group action of maximal dynamical rank",
           "year": 2026
         },
         {
@@ -1829,10 +1850,25 @@
   "talks": [
     {
       "category": "talk",
-      "detail": "AG seminar, Xiamen University, Xiamen, 14 December 2026.",
-      "links": [],
-      "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, AG seminar, Xiamen University, Xiamen, 14 December 2026.",
+      "detail": "Algebraic Geometry Seminar, Xiamen University, Xiamen, 14 December 2026.",
+      "links": [
+        {
+          "end": 125,
+          "label": "Algebraic Geometry Seminar",
+          "start": 99,
+          "url": "https://tianyuan.xmu.edu.cn/info/1591/33211.htm"
+        }
+      ],
+      "text": "Fano threefolds arising from finite quotients of compactifications of the projective linear group, Algebraic Geometry Seminar, Xiamen University, Xiamen, 14 December 2026.",
       "title": "Fano threefolds arising from finite quotients of compactifications of the projective linear group",
+      "year": 2026
+    },
+    {
+      "category": "talk",
+      "detail": "Workshop on Algebraic Geometry, Xiamen University, Xiamen, 13 December 2026.",
+      "links": [],
+      "text": "Projective varieties with an abelian group action of maximal dynamical rank, Workshop on Algebraic Geometry, Xiamen University, Xiamen, 13 December 2026.",
+      "title": "Projective varieties with an abelian group action of maximal dynamical rank",
       "year": 2026
     },
     {
@@ -2646,7 +2682,7 @@
       "color": "#f1c232",
       "kind": "paragraph",
       "links": [],
-      "text": "For students attending my lectures: I prefer to discuss mathematics by email instead of social media. Please learn how to write a proper email before contacting me. You are also welcome to my office to ask questions (but please send me an e-mail one hour before your arrival)."
+      "text": "For students attending my lectures: Please learn how to write a proper email before contacting me. You are also welcome to my office to ask questions (but please send me an e-mail one hour before your arrival)."
     },
     {
       "kind": "paragraph",
@@ -2715,6 +2751,12 @@
       "text": "From 16 January 2027 to 23 January 2027, visit De-Qi Zhang, National University of Singapore, Singapore."
     },
     {
+      "color": "#000000",
+      "kind": "heading",
+      "links": [],
+      "text": "Past:"
+    },
+    {
       "kind": "listitem",
       "links": [
         {
@@ -2725,12 +2767,6 @@
         }
       ],
       "text": "From 10 December 2026 to 15 December 2026, visit Feng Shao, Xiamen University, Xiamen."
-    },
-    {
-      "color": "#000000",
-      "kind": "heading",
-      "links": [],
-      "text": "Past:"
     },
     {
       "kind": "listitem",
